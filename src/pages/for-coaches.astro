@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'For coaches and trainers | AI Health Coach';
+const description = 'Building a coach view for AI Health Coach, and looking for coaches to shape it. Nothing to buy and nothing to install.';
+
+/*
+  Same gating rule as contact.astro and coaching.astro. Until a real endpoint exists this page sends
+  people to email, which reaches a person, rather than to a form that quietly discards them.
+
+  Note: the Team Management Early Access mailto on the home page predates this page and points at the
+  same address. Worth checking whether anything ever arrived through it, because the contact form
+  beside it was broken from launch and inbound coach interest may have been lost.
+*/
+const INTEREST_FORM_URL = '';
+
+const EMAIL = 'contact@teknicalsolutionz.com';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container">
+      <p class="kicker">Design partners wanted &middot; not a sales page</p>
+      <h1 style="margin:0 0 10px; font-size: 44px;">
+        I am building the coach view. I would rather not guess at it.
+      </h1>
+      <p class="sub">
+        AI Health Coach pulls a person's labs, wearables, CGM and supplements into one place and runs
+        their changes as actual experiments. Today it is built for one person looking at their own
+        data. The obvious next thing is letting a coach see a roster. I want to build that with a few
+        coaches rather than for an imagined one.
+      </p>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">Being straight about what exists</h2>
+        <p>
+          <strong>The app is live</strong> on both stores, it is free, and people use it daily. Labs
+          parse from PDFs, Oura and Garmin and WHOOP sync, and the experiment engine tells you whether
+          a change moved a number or whether the data could not have shown it either way.
+        </p>
+        <p>
+          <strong>The coach view does not exist yet.</strong> There is no portal to log into and
+          nothing to install. If you were hoping to sign up for a product today, this is not that, and
+          I would rather you knew that in the first thirty seconds than the last.
+        </p>
+      </div>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">The ask</h2>
+        <p>
+          <strong>Half an hour, watching how you manage clients right now.</strong> The spreadsheet,
+          the check-in routine, where results go, what you retype every week, which part you dread.
+        </p>
+        <p>
+          That is genuinely the whole thing. No demo, no deck, nothing to buy. Every coach I have
+          spoken to is running a system held together with spreadsheets and screenshots, and the
+          detail of how it breaks is worth more to me than any feature request list.
+        </p>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card pad">
+          <h2 style="margin-top:0;">What you get</h2>
+          <ul>
+            <li><strong>Free access, permanently</strong>, for you and your clients, whatever the app eventually costs</li>
+            <li><strong>A direct line to the person building it.</strong> One person writes this software and you would be talking to him</li>
+            <li><strong>What you ask for gets built first.</strong> Design partners set the order</li>
+            <li>No obligation to use it, recommend it, or say anything about it publicly</li>
+          </ul>
+        </div>
+
+        <div class="card pad">
+          <h2 style="margin-top:0;">Who I am looking for</h2>
+          <ul>
+            <li>Coaches and trainers who already look at client biomarkers or wearable data</li>
+            <li>Functional medicine and longevity practices tracking panels over time</li>
+            <li>Anyone managing more than a handful of people in a spreadsheet</li>
+          </ul>
+          <p class="small">
+            You do not need a big roster. Five clients tracked carefully teaches me more than fifty
+            tracked loosely.
+          </p>
+        </div>
+      </div>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">On your clients' data, before you ask</h2>
+        <p>
+          This is health data, so the design starts from the client rather than from you.
+        </p>
+        <ul>
+          <li><strong>The client grants access, not the coach.</strong> An invitation is not consent; they opt in explicitly.</li>
+          <li><strong>They choose what you see,</strong> and it is a defined set rather than their whole record.</li>
+          <li><strong>They can revoke it at any time,</strong> immediately, without asking you.</li>
+          <li><strong>Access is logged,</strong> so there is a record of who looked at what.</li>
+        </ul>
+        <p class="small">
+          If you are a clinician or work for a covered entity, tell me early. The obligations are
+          different and I would rather design for that than discover it later.
+        </p>
+      </div>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">Get in touch</h2>
+        <p>
+          Tell me roughly how many people you work with and how you track them now. That is enough to
+          know whether a conversation is worth either of our time.
+        </p>
+        {INTEREST_FORM_URL ? (
+          <p><a class="btn btn-lg" href={INTEREST_FORM_URL}>Register interest</a></p>
+        ) : (
+          <p>
+            <a class="btn btn-lg" href={`mailto:${EMAIL}?subject=Coach%20design%20partner`}>Email about the coach view</a>
+          </p>
+        )}
+      </div>
+
+      <p class="small" style="margin-top:24px;">
+        AI Health Coach is a general wellness product. It does not diagnose, treat, cure or prevent
+        any condition, and it is not a substitute for professional medical care or clinical judgment.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

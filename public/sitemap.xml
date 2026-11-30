@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hand-maintained. Add a URL here whenever a page is added under src/pages, and remove one when a
+  page is deleted. /demo is deliberately absent: it redirects straight off-domain to YouTube.
+  Last reconciled against src/pages 2026-11-25.
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://healthcoach.teknicalsolutionz.com/</loc></url>
+  <url><loc>https://healthcoach.teknicalsolutionz.com/ai-health-coach</loc></url>
+  <url><loc>https://healthcoach.teknicalsolutionz.com/coaching</loc></url>
+  <url><loc>https://healthcoach.teknicalsolutionz.com/for-coaches</loc></url>
+  <url><loc>https://healthcoach.teknicalsolutionz.com/blog/</loc></url>
   <url><loc>https://healthcoach.teknicalsolutionz.com/garmin</loc></url>
   <url><loc>https://healthcoach.teknicalsolutionz.com/whoop</loc></url>
   <url><loc>https://healthcoach.teknicalsolutionz.com/privacy</loc></url>

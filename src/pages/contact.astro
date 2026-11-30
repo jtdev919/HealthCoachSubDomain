@@ -1,8 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const title = 'Contact | Teknical Solutionz';
-const description = 'Contact Teknical Solutionz for architecture, modernization, cloud, and mobile consulting.';
+const title = 'Contact | AI Health Coach';
+const description = 'Get in touch about the AI Health Coach app, coaching, or using it with your own clients.';
+
+/*
+  Form endpoint.
+
+  This page previously posted to https://formspree.io/f/xxxxxx, the placeholder from the Formspree
+  README. It was never replaced, so every message sent through this form since the site launched was
+  discarded silently. The form rendered, submitted, and showed no error.
+
+  The form is now gated on this constant for the same reason the analytics tag in BaseLayout.astro is
+  gated on PUBLIC_PLAUSIBLE_DOMAIN: a form that looks like it works and does not is worse than no
+  form, because its presence is why nobody checks.
+
+  To turn it on, create the endpoint (Formspree, Tally and Google Forms all have a free tier) and put
+  the POST URL here. Until then the page shows email links, which actually reach a person.
+
+  Verify it by submitting the live form once and confirming the message arrives. Do not assume.
+*/
+const FORM_ENDPOINT = '';
+
+const EMAIL = 'contact@teknicalsolutionz.com';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -10,70 +30,99 @@ const description = 'Contact Teknical Solutionz for architecture, modernization,
     <div class="container">
       <h1 style="margin:0 0 10px; font-size: 44px;">Contact</h1>
       <p class="sub">
-        Start with a short note about your goals. You’ll get a clear next step.
+        Three different reasons people write, and they go to the same place. Say which one you are and
+        you will get a straight answer.
       </p>
 
       <div class="grid cols-2">
         <div class="card pad">
-          <h2 style="margin-top:0;">Send a message</h2>
-
-          <!-- Replace the action URL with your Formspree endpoint -->
-          <form action="https://formspree.io/f/xxxxxx" method="POST" class="grid">
-            <input type="hidden" name="subject" value="New inquiry from teknicalsolutionz.com" />
-
-            <div>
-              <label class="small">Name</label><br/>
-              <input required name="name" class="input" />
-            </div>
-
-            <div>
-              <label class="small">Email</label><br/>
-              <input required type="email" name="email" class="input" />
-            </div>
-
-            <div>
-              <label class="small">Company</label><br/>
-              <input name="company" class="input" />
-            </div>
-
-            <div>
-              <label class="small">How can we help?</label><br/>
-              <textarea required name="message" rows="4" class="input"></textarea>
-            </div>
-
-            <button class="btn primary" type="submit">Send message</button>
-          </form>
-
-          <p class="small" style="margin-top:10px;">
-            Or contact us directly:<br/>
-            <a href="mailto:contact@teknicalsolutionz.com">contact@teknicalsolutionz.com</a><br/>
-            <a href="tel:12487969207">(248) 796-9207</a>
+          <h2 style="margin-top:0;">About the app</h2>
+          <p>
+            Bugs, a lab file that would not parse, a wearable that will not connect, or a feature you
+            want. Feature requests genuinely do get built; the roadmap is mostly made of them.
+          </p>
+          <p>
+            <a class="btn" href={`mailto:${EMAIL}?subject=AI%20Health%20Coach%20app`}>Email about the app</a>
           </p>
         </div>
 
         <div class="card pad">
-          <h2 style="margin-top:0;">What to include</h2>
-          <div class="grid">
-            <div class="feature">
-              <h3>Your objective</h3>
-              <p>What you want to modernize, migrate, or build.</p>
-            </div>
-            <div class="feature">
-              <h3>Timeline</h3>
-              <p>Decision points or delivery deadlines.</p>
-            </div>
-            <div class="feature">
-              <h3>Constraints</h3>
-              <p>Budget, compliance, platforms, or team considerations.</p>
-            </div>
-          </div>
+          <h2 style="margin-top:0;">Coaching</h2>
+          <p>
+            One-to-one, small roster, for men in their fifties and sixties who want to stop guessing.
+            There is an application rather than a booking link, because the roster is capped and the
+            wrong fit wastes your money and my time.
+          </p>
+          <p>
+            <a class="btn" href="/coaching">See what coaching is</a>
+          </p>
+        </div>
 
-          <div class="pills">
-            <span class="pill">New Baltimore, MI</span>
-            <span class="pill">Remote engagements</span>
-          </div>
+        <div class="card pad">
+          <h2 style="margin-top:0;">You coach other people</h2>
+          <p>
+            If you manage clients and track their biomarkers by hand, I want half an hour of your time
+            to watch how you do it now. Nothing to buy and nothing to install.
+          </p>
+          <p>
+            <a class="btn" href="/for-coaches">For coaches and trainers</a>
+          </p>
+        </div>
+
+        <div class="card pad">
+          <h2 style="margin-top:0;">Consulting</h2>
+          <p>
+            Architecture, modernization, cloud and mobile work is a separate business and lives on a
+            separate site.
+          </p>
+          <p>
+            <a class="btn" href="https://www.teknicalsolutionz.com/contact">Teknical Solutionz</a>
+          </p>
         </div>
       </div>
+
+      {FORM_ENDPOINT && (
+        <div class="card pad" style="margin-top:24px;">
+          <h2 style="margin-top:0;">Send a message</h2>
+          <form action={FORM_ENDPOINT} method="POST" class="grid">
+            <input type="hidden" name="subject" value="New message from healthcoach.teknicalsolutionz.com" />
+
+            <div>
+              <label class="small" for="name">Name</label><br/>
+              <input required id="name" name="name" class="input" />
+            </div>
+
+            <div>
+              <label class="small" for="email">Email</label><br/>
+              <input required type="email" id="email" name="email" class="input" />
+            </div>
+
+            <div>
+              <label class="small" for="topic">What is this about?</label><br/>
+              <select id="topic" name="topic" class="input">
+                <option>The app</option>
+                <option>Coaching</option>
+                <option>I coach other people</option>
+                <option>Something else</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="small" for="message">Message</label><br/>
+              <textarea required id="message" name="message" class="input" rows="6"></textarea>
+            </div>
+
+            <div>
+              <button class="btn btn-lg" type="submit">Send</button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      <p class="small" style="margin-top:24px;">
+        Please do not send medical records or test results by email. If something in your data needs
+        looking at, the app has a share function built for it.
+      </p>
     </div>
   </section>
 </BaseLayout>

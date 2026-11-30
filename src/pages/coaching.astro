@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Coaching | AI Health Coach';
+const description = 'One-to-one coaching on training and daily habits for men in their fifties and sixties, built around measurement rather than guesswork.';
+
+/*
+  Application form endpoint. Gated for the same reason as contact.astro: a form that silently
+  discards submissions is worse than an email link. Create the form (Tally and Google Forms both
+  have a free tier that handles this), paste the URL here, then submit it once yourself and confirm
+  the response lands before sending anyone to this page.
+
+  Application questions are drafted in the healthcoachmarketing repo.
+*/
+const APPLICATION_URL = '';
+
+const EMAIL = 'contact@teknicalsolutionz.com';
+
+/*
+  Roster cap and price. Both are deliberate and both should be stated on the page before anyone
+  applies; a premium engagement with a hidden price reads as a sales call, which is the thing this
+  page is trying not to be. Set these before linking here from anywhere.
+*/
+const ROSTER_CAP = 6;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container">
+      <p class="kicker">One to one &middot; capped at {ROSTER_CAP} people</p>
+      <h1 style="margin:0 0 10px; font-size: 44px;">
+        I spent ten years working out what was actually wrong.
+      </h1>
+      <p class="sub">
+        I am 65. I have trained for thirty years. At 55 things started going backwards, I was told it
+        was age, and I did not accept that. What followed was a decade of changing one thing at a
+        time and measuring what happened. This is that process, run with you.
+      </p>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">What this actually is</h2>
+        <p>
+          Training and daily habits, built around measurement. We agree what we are changing, we take
+          a baseline, we change one thing, and we look at whether it moved. Most coaching skips the
+          baseline, which is why most coaching cannot tell you whether it worked.
+        </p>
+        <ul>
+          <li>Programming for strength and conditioning that fits a body in its fifties or sixties</li>
+          <li>Sleep, recovery and the daily inputs that move the numbers more than training does</li>
+          <li>Reading your own wearable and lab data without being frightened or misled by it</li>
+          <li>Designing a change so that it can actually be evaluated afterwards</li>
+        </ul>
+      </div>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">What this is not, and I will not bend on these</h2>
+        <ul>
+          <li>
+            <strong>Not medical care.</strong> I am not a doctor, a nurse, a dietitian or a clinician
+            of any kind. Nothing here diagnoses, treats, cures or prevents anything, and none of it
+            replaces your physician.
+          </li>
+          <li>
+            <strong>No hormones, no medication, no supplements protocol.</strong> People find me
+            through a story that involves TRT, so this comes up immediately. I will not advise you on
+            whether to start, what to take, or what dose. That conversation belongs with the clinician
+            who can order your labs and is accountable for the outcome.
+          </li>
+          <li>
+            <strong>Not an interpretation service for your bloodwork.</strong> I can help you track it
+            and spot a trend worth asking about. Your doctor tells you what it means.
+          </li>
+          <li>
+            <strong>Not a transformation package.</strong> Nobody can tell you what your results will
+            be, including me. What happened to me is one person's experience and is not a forecast.
+          </li>
+        </ul>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card pad">
+          <h2 style="margin-top:0;">Who this fits</h2>
+          <ul>
+            <li>Men roughly 50 to 70 who already train and have stopped getting what they used to</li>
+            <li>People who already have data, or are willing to start generating it</li>
+            <li>People who want to understand the reasoning, not just be told what to do</li>
+            <li>People under a doctor's care who want help with the parts a doctor does not cover</li>
+          </ul>
+        </div>
+
+        <div class="card pad">
+          <h2 style="margin-top:0;">Who this does not fit</h2>
+          <ul>
+            <li>Anyone looking for a hormone or medication protocol</li>
+            <li>Anyone wanting rapid weight loss or a physique deadline</li>
+            <li>Anyone with a condition that needs medical management rather than coaching</li>
+            <li>Anyone who wants to be handed a plan and not asked to measure anything</li>
+          </ul>
+          <p class="small">
+            If you are in the last group that is a perfectly reasonable thing to want. It just is not
+            this, and I would rather say so now.
+          </p>
+        </div>
+      </div>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">How it runs</h2>
+        <ul>
+          <li>A call first, to work out whether this is a fit. No charge and no pitch.</li>
+          <li>A baseline: what you are doing now, what you are measuring, where you want to get to.</li>
+          <li>Regular sessions, with one change at a time between them and a plan for judging it.</li>
+          <li>You keep your data. It lives in your account and leaves with you if you stop.</li>
+        </ul>
+        <p>
+          The roster is capped at {ROSTER_CAP}. That is not a sales technique; it is how many people I
+          can pay proper attention to while also building the software.
+        </p>
+      </div>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">Apply</h2>
+        <p>
+          There is an application rather than a booking link because the wrong fit costs you money and
+          costs me the attention I owe someone else. It takes about five minutes and I answer every
+          one, including the ones I turn down.
+        </p>
+        {APPLICATION_URL ? (
+          <p><a class="btn btn-lg" href={APPLICATION_URL}>Start the application</a></p>
+        ) : (
+          <p>
+            <a class="btn btn-lg" href={`mailto:${EMAIL}?subject=Coaching%20application`}>Email me to apply</a>
+          </p>
+        )}
+      </div>
+
+      <p class="small" style="margin-top:24px;">
+        General wellness coaching on training and daily habits. Not medical advice, not a diagnosis,
+        and not a substitute for care from a qualified clinician. Always talk to your doctor before
+        changing anything about how you train, eat, or manage a health condition. Any results I
+        describe from my own data are a single person's experience and are not typical or predictive.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

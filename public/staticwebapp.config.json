@@ -13,6 +13,21 @@
         "content-type": "application/json",
         "cache-control": "public, max-age=3600"
       }
+    },
+    {
+      "route": "/about",
+      "redirect": "https://www.teknicalsolutionz.com/about",
+      "statusCode": 301
+    },
+    {
+      "route": "/services",
+      "redirect": "https://www.teknicalsolutionz.com/services",
+      "statusCode": 301
+    },
+    {
+      "route": "/work",
+      "redirect": "https://www.teknicalsolutionz.com/work",
+      "statusCode": 301
     }
   ],
   "mimeTypes": {
