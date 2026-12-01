@@ -5,22 +5,30 @@ const title = 'Contact | AI Health Coach';
 const description = 'Get in touch about the AI Health Coach app, coaching, or using it with your own clients.';
 
 /*
-  Form endpoint.
+  Contact form.
 
   This page previously posted to https://formspree.io/f/xxxxxx, the placeholder from the Formspree
   README. It was never replaced, so every message sent through this form since the site launched was
   discarded silently. The form rendered, submitted, and showed no error.
 
-  The form is now gated on this constant for the same reason the analytics tag in BaseLayout.astro is
-  gated on PUBLIC_PLAUSIBLE_DOMAIN: a form that looks like it works and does not is worse than no
-  form, because its presence is why nobody checks.
+  Formspree was then dropped, 2026-12-01: its free plan only delivers to the address the account was
+  registered with, which defeats the point of having separate mailboxes per enquiry type. Tally has
+  no such restriction, is free with unlimited responses, and is already being used for the coaching
+  application, so everything runs through one tool with one inbox to check.
 
-  To turn it on, create the endpoint (Formspree, Tally and Google Forms all have a free tier) and put
-  the POST URL here. Until then the page shows email links, which actually reach a person.
+  Set TALLY_CONTACT_ID to just the form id, the part after tally.so/r/ in the share link. Example:
+  a link of https://tally.so/r/wAbC12 means TALLY_CONTACT_ID = 'wAbC12'.
 
-  Verify it by submitting the live form once and confirming the message arrives. Do not assume.
+  Still gated, for the same reason the analytics tag is gated on PUBLIC_PLAUSIBLE_DOMAIN: a form that
+  looks like it works and does not is worse than no form, because its presence is why nobody checks.
+  While this is empty the page shows email links, which reach a person.
+
+  In Tally, set the notification address to support@teknicalsolutionz.com, and add a required
+  "what is this about?" field so enquiries can be triaged without opening each one.
+
+  Verify by submitting the live form once and confirming the message arrives. Do not assume.
 */
-const FORM_ENDPOINT = '';
+const TALLY_CONTACT_ID = '';
 
 /*
   Addresses, deliberately separated by function.
@@ -96,41 +104,28 @@ const EMAIL_SUPPORT = 'support@teknicalsolutionz.com';
         </div>
       </div>
 
-      {FORM_ENDPOINT && (
+      {TALLY_CONTACT_ID && (
         <div class="card pad" style="margin-top:24px;">
           <h2 style="margin-top:0;">Send a message</h2>
-          <form action={FORM_ENDPOINT} method="POST" class="grid">
-            <input type="hidden" name="subject" value="New message from healthcoach.teknicalsolutionz.com" />
-
-            <div>
-              <label class="small" for="name">Name</label><br/>
-              <input required id="name" name="name" class="input" />
-            </div>
-
-            <div>
-              <label class="small" for="email">Email</label><br/>
-              <input required type="email" id="email" name="email" class="input" />
-            </div>
-
-            <div>
-              <label class="small" for="topic">What is this about?</label><br/>
-              <select id="topic" name="topic" class="input">
-                <option>The app</option>
-                <option>Coaching</option>
-                <option>I coach other people</option>
-                <option>Something else</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="small" for="message">Message</label><br/>
-              <textarea required id="message" name="message" class="input" rows="6"></textarea>
-            </div>
-
-            <div>
-              <button class="btn btn-lg" type="submit">Send</button>
-            </div>
-          </form>
+          {/*
+            Plain iframe rather than Tally's embed script. The script only adds auto-resizing, and
+            avoiding it means no third-party JavaScript on the page, nothing to break if their CDN
+            is slow, and no change needed if a content security policy is added later.
+          */}
+          <iframe
+            src={`https://tally.so/embed/${TALLY_CONTACT_ID}?alignLeft=1&hideTitle=1&transparentBackground=1`}
+            title="Contact form"
+            loading="lazy"
+            width="100%"
+            height="720"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            style="border:0;"
+          ></iframe>
+          <p class="small">
+            Form not loading? Email <a href={`mailto:${EMAIL_SUPPORT}`}>{EMAIL_SUPPORT}</a> instead.
+          </p>
         </div>
       )}
 
