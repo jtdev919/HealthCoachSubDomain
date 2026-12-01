@@ -22,7 +22,22 @@ const description = 'Get in touch about the AI Health Coach app, coaching, or us
 */
 const FORM_ENDPOINT = '';
 
-const EMAIL = 'contact@teknicalsolutionz.com';
+/*
+  Addresses, deliberately separated by function.
+
+  contact@ is LOAD-BEARING and must not be retired, redirected away, or allowed to bounce. It is
+  published in privacy.astro, terms.astro and data-deletion.astro, and it is the address declared to
+  Apple and Google in the store listings and the Play Data Safety form. Changing it means updating
+  all of those, so it stays as the legal and consulting address permanently.
+
+  The others are new and carry no published commitment, so they can move freely.
+
+  All three are free M365 shared mailboxes; the domain is on Microsoft 365
+  (MX teknicalsolutionz-com.mail.protection.outlook.com, verified 2026-12-01).
+*/
+const EMAIL_COACHING = 'coaching@teknicalsolutionz.com';
+const EMAIL_COACHES = 'coaches@teknicalsolutionz.com';
+const EMAIL_SUPPORT = 'support@teknicalsolutionz.com';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -42,7 +57,7 @@ const EMAIL = 'contact@teknicalsolutionz.com';
             want. Feature requests genuinely do get built; the roadmap is mostly made of them.
           </p>
           <p>
-            <a class="btn" href={`mailto:${EMAIL}?subject=AI%20Health%20Coach%20app`}>Email about the app</a>
+            <a class="btn" href={`mailto:${EMAIL_SUPPORT}?subject=AI%20Health%20Coach%20app`}>Email about the app</a>
           </p>
         </div>
 
