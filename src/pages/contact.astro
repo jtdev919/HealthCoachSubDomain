@@ -111,9 +111,17 @@ const EMAIL_SUPPORT = 'support@teknicalsolutionz.com';
             Plain iframe rather than Tally's embed script. The script only adds auto-resizing, and
             avoiding it means no third-party JavaScript on the page, nothing to break if their CDN
             is slow, and no change needed if a content security policy is added later.
+
+            NO transparentBackground. It was set initially and broke the page: with a transparent
+            background Tally still paints its own dark label text, which on this dark site rendered
+            invisible. Letting Tally draw its own light background makes the form a legible white
+            panel inside the dark card, which is deliberate rather than accidental.
+
+            If a dark form is wanted later, it is done in Tally's own Customize panel by setting the
+            text and background colours there, not by making the frame transparent here.
           */}
           <iframe
-            src={`https://tally.so/embed/${TALLY_CONTACT_ID}?alignLeft=1&hideTitle=1&transparentBackground=1`}
+            src={`https://tally.so/embed/${TALLY_CONTACT_ID}?alignLeft=1&hideTitle=1`}
             title="Contact form"
             loading="lazy"
             width="100%"
@@ -121,7 +129,7 @@ const EMAIL_SUPPORT = 'support@teknicalsolutionz.com';
             frameborder="0"
             marginheight="0"
             marginwidth="0"
-            style="border:0;"
+            style="border:0; border-radius:12px; background:#fff; display:block;"
           ></iframe>
           <p class="small">
             Form not loading? Email <a href={`mailto:${EMAIL_SUPPORT}`}>{EMAIL_SUPPORT}</a> instead.
