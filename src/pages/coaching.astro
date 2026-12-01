@@ -17,11 +17,25 @@ const APPLICATION_URL = '';
 const EMAIL = 'contact@teknicalsolutionz.com';
 
 /*
-  Roster cap and price. Both are deliberate and both should be stated on the page before anyone
-  applies; a premium engagement with a hidden price reads as a sales call, which is the thing this
-  page is trying not to be. Set these before linking here from anywhere.
+  Roster cap and price. Reasoning is in healthcoachmarketing/coaching-intake.md, Part 3.
+
+  CAP OF 4, NOT 6: at roughly 2.5 hours per client per month, six people is close to 3.5 hours a
+  week on top of building the app. Four is survivable. A cap that gets breached is not a cap.
+
+  FOUNDING RATE: the reduced price buys testimonials, which is the one thing missing that cannot be
+  bought any other way. Raise to the standard rate for cohort two, and never go below it again.
+
+  The three-month minimum is not a sales device. Baseline, change one thing, measure it: a one-month
+  engagement cannot show anything, so selling one would contradict the method.
+
+  CONFIRM THESE NUMBERS BEFORE THE NEXT PUSH. They go live on a public page.
 */
-const ROSTER_CAP = 6;
+const ROSTER_CAP = 4;
+const FOUNDING_RATE = true;
+const PRICE_MONTHLY = FOUNDING_RATE ? 500 : 900;
+const MINIMUM_MONTHS = 3;
+const PRICE_TOTAL = PRICE_MONTHLY * MINIMUM_MONTHS;
+const PRICE_PAID_UP_FRONT = FOUNDING_RATE ? 1350 : 2500;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -114,6 +128,44 @@ const ROSTER_CAP = 6;
         <p>
           The roster is capped at {ROSTER_CAP}. That is not a sales technique; it is how many people I
           can pay proper attention to while also building the software.
+        </p>
+      </div>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">What it costs</h2>
+        <p style="font-size:28px; font-weight:800; margin:0 0 6px;">
+          ${PRICE_MONTHLY.toLocaleString('en-US')} a month &middot; {MINIMUM_MONTHS} months minimum &middot; ${PRICE_TOTAL.toLocaleString('en-US')} total
+        </p>
+        <p class="small" style="margin-top:0;">
+          Or ${PRICE_PAID_UP_FRONT.toLocaleString('en-US')} paid up front. {FOUNDING_RATE && 'This is the founding rate for the first four people, and it goes up after that.'}
+        </p>
+
+        <p>
+          <strong>Three months is a minimum because one month cannot show you anything.</strong> We
+          take a baseline, change one thing, and look at whether it moved. That is the entire method,
+          and it does not compress. I would rather turn down a month than sell you one.
+        </p>
+
+        <h3>What is included</h3>
+        <ul>
+          <li>A 60-minute call each month, and more at the start while we set the baseline</li>
+          <li>Messaging between calls, answered within a working day</li>
+          <li>One designed experiment a month, with a written readout of whether it did anything</li>
+          <li>Premium access to the app for as long as we work together</li>
+        </ul>
+
+        {FOUNDING_RATE && (
+          <p class="small">
+            The founding rate is lower because I am asking for something in return: at the end, a
+            testimonial and permission to use your before-and-after anonymized. Saying no to that is
+            fine and does not change the price you paid.
+          </p>
+        )}
+
+        <p>
+          <strong>If after the first month you do not think this is for you, I refund the rest.</strong>
+          No argument. I cannot promise you an outcome and would not trust anyone who did, but I can
+          make sure you are not stuck.
         </p>
       </div>
 

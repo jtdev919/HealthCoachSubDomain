@@ -20,9 +20,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   a script from a deleted resource and recording nothing. The tag being present is precisely why
   nobody noticed: the layout read as instrumented.
 
-  It is now gated on an env var. Set PUBLIC_PLAUSIBLE_DOMAIN in the Static Web App configuration
-  once the Plausible (or Fathom) account exists; until then no analytics script is emitted at all,
-  which is at least honest about the fact that nothing is being measured.
+  It is now gated on an env var. Until that is set, no analytics script is emitted at all, which is
+  at least honest about the fact that nothing is being measured.
+
+  Corrected 2026-12-01: this comment used to say to set PUBLIC_PLAUSIBLE_DOMAIN "in the Static Web
+  App configuration". That would not have worked. Astro inlines import.meta.env.PUBLIC_* at BUILD
+  time, the build runs in GitHub Actions, and the Static Web App Configuration blade holds RUNTIME
+  settings for a managed Functions API this site does not have (api_location is empty). Following
+  the old instruction would have left the tag absent while appearing to have been switched on,
+  which is the exact failure this gate exists to prevent.
+
+  Set it as a GitHub Actions repository VARIABLE named PUBLIC_PLAUSIBLE_DOMAIN. It is wired into
+  the build step in .github/workflows/azure-static-web-apps-icy-rock-03c981e0f.yml.
+
+  Then verify: load the live site, confirm the script is requested and returns 200, and confirm a
+  pageview reaches the dashboard. Do not infer it from the variable being set.
 */
 const analyticsDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 ---

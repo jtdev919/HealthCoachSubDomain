@@ -22,6 +22,20 @@ jobs:
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
+        # Astro inlines import.meta.env.PUBLIC_* at BUILD time, and the build runs here, not in
+        # Azure. Setting PUBLIC_PLAUSIBLE_DOMAIN in the Static Web App's Configuration blade does
+        # nothing for this site: those are runtime settings for a managed Functions API, and there
+        # is no API here (api_location is empty). The variable has to be present in this step.
+        #
+        # Set it at GitHub > Settings > Secrets and variables > Actions > Variables, named
+        # PUBLIC_PLAUSIBLE_DOMAIN with value healthcoach.teknicalsolutionz.com. A domain is not a
+        # secret, so a variable is correct, and it stays visible and editable.
+        #
+        # Unset resolves to an empty string, BaseLayout emits no analytics script, and the site is
+        # honest about measuring nothing. Verify by loading the site and confirming the script
+        # returns 200; do not infer it from the variable being set.
+        env:
+          PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.PUBLIC_PLAUSIBLE_DOMAIN }}
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_ROCK_03C981E0F }}
           repo_token: ${{ secrets.GITHUB_TOKEN }} # Used for Github integrations (i.e. PR comments)
