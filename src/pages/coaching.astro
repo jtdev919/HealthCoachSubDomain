@@ -1,18 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TallyEmbed from '../components/TallyEmbed.astro';
 
 const title = 'Coaching | AI Health Coach';
 const description = 'One-to-one coaching on training and daily habits for men in their fifties and sixties, built around measurement rather than guesswork.';
 
 /*
-  Application form endpoint. Gated for the same reason as contact.astro: a form that silently
-  discards submissions is worse than an email link. Create the form (Tally and Google Forms both
-  have a free tier that handles this), paste the URL here, then submit it once yourself and confirm
-  the response lands before sending anyone to this page.
+  Application form, embedded rather than linked. Just the Tally form id; the component builds the
+  URL. Empty falls back to an email link, so the page can never show a dead form.
+
+  Embedded on purpose: linking out sent people to tally.so at the exact moment they were
+  converting, which loses them from the site and from analytics. All three forms now embed through
+  the same component so they cannot drift apart again.
 
   Application questions are drafted in the healthcoachmarketing repo.
 */
-const APPLICATION_URL = 'https://tally.so/r/xVaDz5';
+const APPLICATION_FORM_ID = 'xVaDz5';
 
 /*
   Intro call booking link. Cal.com free tier or Calendly free tier both work; Cal.com connects to
@@ -199,8 +202,8 @@ const PRICE_PAID_UP_FRONT = FOUNDING_RATE ? 1350 : 2500;
           costs me the attention I owe someone else. It takes about five minutes and I answer every
           one, including the ones I turn down.
         </p>
-        {APPLICATION_URL ? (
-          <p><a class="btn btn-lg" href={APPLICATION_URL}>Start the application</a></p>
+        {APPLICATION_FORM_ID ? (
+          <TallyEmbed formId={APPLICATION_FORM_ID} title="Coaching application" fallbackHeight={1100} />
         ) : (
           <p>
             <a class="btn btn-lg" href={`mailto:${EMAIL}?subject=Coaching%20application`}>Email me to apply</a>

@@ -1,0 +1,73 @@
+---
+/*
+  One Tally form, embedded in the page.
+
+  Exists so the three forms cannot drift apart. Before this, /contact embedded its form while
+  /coaching and /for-coaches linked out to tally.so, which was inconsistent and, more importantly,
+  sent people off the domain at the moment they were converting. That is the same flaw as /demo
+  redirecting to YouTube.
+
+  Uses Tally's loader script, unlike the first version of the contact embed. The reason is the
+  13-question application: a fixed-height frame makes a long form scroll inside its own box, which
+  is miserable. dynamicHeight grows the frame to the form's natural height so the page scrolls
+  normally, and that needs the script.
+
+  The loader below is Tally's own snippet. Its useful property is the fallback: if the script fails
+  to load, onerror still copies data-tally-src into src, so the form renders at the fixed height
+  rather than not at all.
+
+  No transparentBackground. It was tried and broke the contact page: Tally keeps its dark label
+  text, which on this dark site rendered invisible. Letting Tally paint its own light panel is
+  deliberate. To make the forms dark instead, change it in Tally's Customize panel, not here.
+*/
+interface Props {
+  formId: string;
+  title: string;
+  /** Height before the script resizes it, and the permanent height if the script fails. */
+  fallbackHeight?: number;
+}
+
+const { formId, title, fallbackHeight = 700 } = Astro.props;
+const src = `https://tally.so/embed/${formId}?alignLeft=1&hideTitle=1&dynamicHeight=1`;
+---
+
+<iframe
+  data-tally-src={src}
+  title={title}
+  loading="lazy"
+  width="100%"
+  height={fallbackHeight}
+  frameborder="0"
+  marginheight="0"
+  marginwidth="0"
+  style="border:0; border-radius:12px; background:#fff; display:block;"
+></iframe>
+
+<p class="small" style="margin-top:10px;">
+  Form not loading? <a href={`https://tally.so/r/${formId}`} target="_blank" rel="noopener">Open it in a new tab</a>.
+</p>
+
+<script is:inline>
+  (function () {
+    var d = document;
+    var w = 'https://tally.so/widgets/embed.js';
+    var load = function () {
+      if (typeof Tally !== 'undefined') {
+        Tally.loadEmbeds();
+        return;
+      }
+      d.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function (e) {
+        e.src = e.dataset.tallySrc;
+      });
+    };
+    if (typeof Tally !== 'undefined') {
+      load();
+    } else if (d.querySelector('script[src="' + w + '"]') === null) {
+      var s = d.createElement('script');
+      s.src = w;
+      s.onload = load;
+      s.onerror = load;
+      d.body.appendChild(s);
+    }
+  })();
+</script>

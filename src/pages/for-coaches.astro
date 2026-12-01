@@ -1,18 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TallyEmbed from '../components/TallyEmbed.astro';
 
 const title = 'For coaches and trainers | AI Health Coach';
 const description = 'Building a coach view for AI Health Coach, and looking for coaches to shape it. Nothing to buy and nothing to install.';
 
 /*
-  Same gating rule as contact.astro and coaching.astro. Until a real endpoint exists this page sends
-  people to email, which reaches a person, rather than to a form that quietly discards them.
+  Coach interest form, embedded through the shared component like the other two. Just the Tally
+  form id. Empty falls back to an email link, so the page can never show a dead form.
 
   Note: the Team Management Early Access mailto on the home page predates this page and points at the
   same address. Worth checking whether anything ever arrived through it, because the contact form
   beside it was broken from launch and inbound coach interest may have been lost.
 */
-const INTEREST_FORM_URL = 'https://tally.so/r/2jNA5j';
+const INTEREST_FORM_ID = '2jNA5j';
 
 const EMAIL = 'coaches@teknicalsolutionz.com';
 ---
@@ -106,8 +107,8 @@ const EMAIL = 'coaches@teknicalsolutionz.com';
           Tell me roughly how many people you work with and how you track them now. That is enough to
           know whether a conversation is worth either of our time.
         </p>
-        {INTEREST_FORM_URL ? (
-          <p><a class="btn btn-lg" href={INTEREST_FORM_URL}>Register interest</a></p>
+        {INTEREST_FORM_ID ? (
+          <TallyEmbed formId={INTEREST_FORM_ID} title="Coach interest form" fallbackHeight={800} />
         ) : (
           <p>
             <a class="btn btn-lg" href={`mailto:${EMAIL}?subject=Coach%20design%20partner`}>Email about the coach view</a>
