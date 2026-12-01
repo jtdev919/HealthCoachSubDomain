@@ -14,6 +14,29 @@ const description = 'One-to-one coaching on training and daily habits for men in
 */
 const APPLICATION_URL = '';
 
+/*
+  Intro call booking link. Cal.com free tier or Calendly free tier both work; Cal.com connects to
+  Google Calendar and generates the Meet link automatically.
+
+  Set these up on the event before publishing the link, or the calendar fills with calls you did not
+  intend to take:
+    - 20 minutes, not 30. It is a fit check, not a consultation.
+    - Limit availability to two or three specific windows a week rather than exposing the calendar.
+    - A buffer after, so a call that runs long does not cascade.
+    - Minimum notice of a day, so nobody books for an hour from now.
+    - Ask one required question on the booking form: "what made you look for this now?" It is the
+      same question as 4 on the application and it is the one that tells you most.
+
+  TRADE-OFF, worth a deliberate decision: a public booking link converts better and qualifies worse.
+  The application exists to filter, and a visible "book a call" button lets people skip it. With four
+  seats that is a real cost in hours.
+
+  The alternative, if the calendar starts filling with poor fits: clear this constant and instead set
+  the booking link as Tally's post-submission redirect. Then only people who completed an
+  application can reach it, and the filter holds.
+*/
+const BOOKING_URL = '';
+
 const EMAIL = 'coaching@teknicalsolutionz.com';
 
 /*
@@ -181,6 +204,15 @@ const PRICE_PAID_UP_FRONT = FOUNDING_RATE ? 1350 : 2500;
         ) : (
           <p>
             <a class="btn btn-lg" href={`mailto:${EMAIL}?subject=Coaching%20application`}>Email me to apply</a>
+          </p>
+        )}
+
+        {BOOKING_URL && (
+          <p style="margin-top:18px;">
+            <a href={BOOKING_URL}>Or book a 20-minute call first</a>
+            <span class="small">
+              &nbsp;&middot; no charge, no pitch, and I will tell you if this is not for you
+            </span>
           </p>
         )}
       </div>
