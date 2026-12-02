@@ -3,7 +3,7 @@ title: "Why Your HRV Number Is Meaningless Without Your Baseline"
 description: "My resting HRV is about 17ms. Every recovery app told me I was wrecked, including the one I built. Why the absolute number tells you almost nothing, and what to score instead."
 pubDate: 2026-10-10
 pillar: "Teach"
-published: false
+published: true
 disclaimer: true
 ---
 

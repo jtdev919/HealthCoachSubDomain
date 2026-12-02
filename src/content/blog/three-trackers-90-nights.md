@@ -3,7 +3,7 @@ title: "I Wore Three Recovery Trackers for 90 Nights"
 description: "Oura, Garmin and WHOOP on the same body, same nights, for 90 nights. They disagreed by 48% on the number, agreed on the pattern, and one produced readings that could not be real."
 pubDate: 2026-10-10
 pillar: "N=1"
-published: false
+published: true
 disclaimer: true
 ---
 

@@ -3,7 +3,7 @@ title: "In Range Is Not the Same as Optimal"
 description: "For two years every blood panel came back normal while I felt worse. What a clinical reference range is actually built to detect, and the three things it structurally cannot see."
 pubDate: 2026-10-10
 pillar: "Story"
-published: false
+published: true
 disclaimer: true
 ---
 
