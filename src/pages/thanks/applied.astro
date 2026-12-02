@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Application received | AI Health Coach';
+const description = 'Your coaching application came through.';
+
+/*
+  Where the COACHING APPLICATION lands. See /thanks for why there are three of these.
+
+  BOOKING_URL: when a Cal.com link exists, put it here. This is the right home for it. A booking
+  link on the public /coaching page lets people skip the application, which is the filter; a
+  booking link on this page is reachable only by someone who has already completed one. Same
+  convenience, filter intact.
+*/
+const BOOKING_URL = '';
+
+const EMAIL_COACHING = 'coaching@teknicalsolutionz.com';
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <section class="section">
+    <div class="container">
+      <h1 style="margin:0 0 10px; font-size: 44px;">Application received.</h1>
+      <p class="sub">
+        I read every one of these myself rather than handing them to anyone, which is why a reply
+        takes a few days rather than a few minutes.
+      </p>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">What happens next</h2>
+        <ul>
+          <li><strong>You will hear back either way.</strong> If the answer is no, I will tell you why, and where I would send you instead if I can think of somewhere.</li>
+          <li>If it looks like a fit, the next step is a short call to work that out properly. No charge, and I am not going to sell at you on it.</li>
+          <li>If you remembered something after submitting, or something changed, just email me.</li>
+        </ul>
+
+        {BOOKING_URL && (
+          <p style="margin-top:16px;">
+            <a class="btn btn-lg" href={BOOKING_URL}>Book the call now</a>
+            <span class="small">&nbsp;&middot; 20 minutes, and you can do this before I reply</span>
+          </p>
+        )}
+      </div>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">While you wait</h2>
+        <p>
+          If you want to know how I think about this before we speak, this is the piece to read. It
+          is the story behind the whole thing: two years of panels coming back normal while I felt
+          worse, and what a reference range is actually built to detect.
+        </p>
+        <p>
+          <a class="btn" href="/blog/in-range-is-not-optimal">In Range Is Not the Same as Optimal</a>
+        </p>
+      </div>
+
+      <p class="small" style="margin-top:24px;">
+        Anything else, email <a href={`mailto:${EMAIL_COACHING}`}>{EMAIL_COACHING}</a>. Please do not
+        send medical records or test results by email; we will sort out data sharing properly if we
+        work together.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

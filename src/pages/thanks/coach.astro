@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Thanks | AI Health Coach for coaches';
+const description = 'Your details came through.';
+
+/*
+  Where the COACH INTEREST form lands. See /thanks for why there are three of these.
+
+  Tone is deliberately different from the other two. This person is doing Joe a favour rather than
+  asking for something, and the page should read that way. Nothing is being sold and the portal
+  still does not exist, which the page says plainly, as /for-coaches does.
+*/
+const EMAIL_COACHES = 'coaches@teknicalsolutionz.com';
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <section class="section">
+    <div class="container">
+      <h1 style="margin:0 0 10px; font-size: 44px;">Thank you, genuinely.</h1>
+      <p class="sub">
+        You have just offered half an hour to help someone build something properly, and that is
+        rarer than it should be.
+      </p>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">What happens next</h2>
+        <ul>
+          <li>I will come back within a few days with a couple of times. If neither works, say so and we will find one.</li>
+          <li><strong>Nothing to prepare.</strong> Do not tidy the spreadsheet. The mess is the interesting part.</li>
+          <li>Half an hour, and I will do most of the listening.</li>
+        </ul>
+      </div>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">Still true, so worth repeating</h2>
+        <p>
+          The coach view does not exist yet. There is nothing to buy, nothing to install, and no
+          obligation to use whatever gets built or to say anything about it publicly. If it does end
+          up useful to you, you and your clients get it free permanently.
+        </p>
+      </div>
+
+      <p class="small" style="margin-top:24px;">
+        Changed your mind, or want to add something? Email
+        <a href={`mailto:${EMAIL_COACHES}`}>{EMAIL_COACHES}</a>. Please do not send any client
+        information; we will not need it.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

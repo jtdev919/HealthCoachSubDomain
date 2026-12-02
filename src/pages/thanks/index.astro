@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Message received | AI Health Coach';
+const description = 'Your message came through.';
+
+/*
+  Where the CONTACT form lands. One of three, deliberately.
+
+  A single shared thank-you page was tried first and read wrongly for two of the three forms: it
+  talked about reading every application and whether someone is a fit, which is meaningless to
+  somebody who just reported a bug. Each form now has its own, matched to what the person actually
+  did:
+    /thanks          contact        (this page)
+    /thanks/applied  coaching application
+    /thanks/coach    coach interest
+
+  noindex because a thank-you page is worthless as a search result and odd to land on cold.
+*/
+const EMAIL_SUPPORT = 'support@teknicalsolutionz.com';
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <section class="section">
+    <div class="container">
+      <h1 style="margin:0 0 10px; font-size: 44px;">Got your message.</h1>
+      <p class="sub">
+        It landed, and a real person reads these. Expect a reply within a couple of days.
+      </p>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">If it was about the app</h2>
+        <p>
+          Bug reports are genuinely useful, especially the annoying ones about a lab file that would
+          not parse or a wearable that keeps disconnecting. If you sent one, it helps enormously to
+          know which phone and which version you are on, so do send that too if you did not.
+        </p>
+        <p>
+          Feature requests get built more often than you would expect. Most of the roadmap arrived
+          this way.
+        </p>
+        <p>
+          <a class="btn" href="/">Back to the app</a>
+          <a class="btn" href="/blog/" style="margin-left:8px;">Articles</a>
+        </p>
+      </div>
+
+      <p class="small" style="margin-top:24px;">
+        Urgent, or sent it days ago and heard nothing? Email
+        <a href={`mailto:${EMAIL_SUPPORT}`}>{EMAIL_SUPPORT}</a> directly. Please do not send medical
+        records or test results by email.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

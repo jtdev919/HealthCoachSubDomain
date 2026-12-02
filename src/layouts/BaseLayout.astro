@@ -6,7 +6,11 @@ import Footer from '../components/Footer.astro';
 const {
   title = 'AI Health Coach App',
   description = 'AI Health Coach connects your wearable data, labs, and biometrics into one place — then uses AI to tell you what to do next.',
-  ogImage = '/og.svg'
+  ogImage = '/og.svg',
+  // Keep a page out of search results. For pages that only make sense once you have arrived from
+  // somewhere else, such as the post-submission thank-you pages: they are worthless as a search
+  // result and faintly odd to land on cold.
+  noindex = false
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -46,6 +50,7 @@ const analyticsDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0b1220" />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <title>{title}</title>
     <meta name="description" content={description} />
