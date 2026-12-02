@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Thank you | AI Health Coach';
+const description = 'Your message has been received.';
+
+/*
+  Where the Tally forms land after submission.
+
+  Set this page as "Redirect on completion" in each form's Tally settings. Without it the embedded
+  frame shows Tally's own thank-you screen, which carries "Made with Tally, the simplest way to
+  create forms for free" and a "Create your own form" button. On a page selling a $1,500 engagement
+  that is an advert shown to someone at the moment they committed, and it also leaves a tall empty
+  white box because the thank-you is much shorter than the form it replaced.
+
+  Written to serve all three forms, so the copy stays general. When a Cal.com link exists, give the
+  coaching application its own landing page with the booking link on it, and point only that form
+  here. That is also the arrangement that keeps the application as the filter while letting the
+  intro call book itself.
+*/
+const EMAIL_COACHING = 'coaching@teknicalsolutionz.com';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container">
+      <h1 style="margin:0 0 10px; font-size: 44px;">Got it, thank you.</h1>
+      <p class="sub">
+        That came through and I have it. I read these myself rather than passing them to anyone, so
+        a reply takes a few days rather than a few minutes.
+      </p>
+
+      <div class="card pad">
+        <h2 style="margin-top:0;">What happens next</h2>
+        <ul>
+          <li><strong>You will hear back either way.</strong> Including if the answer is no, and I will tell you why.</li>
+          <li>If it looks like a fit, the next step is a short call to work that out properly. No charge and no pitch.</li>
+          <li>If something has changed or you forgot to mention something, just reply to the confirmation or email me.</li>
+        </ul>
+        <p>
+          <a class="btn" href="/">Back to the app</a>
+          <a class="btn" href="/blog/" style="margin-left:8px;">Read something while you wait</a>
+        </p>
+      </div>
+
+      <p class="small" style="margin-top:24px;">
+        Nothing arrived? Email <a href={`mailto:${EMAIL_COACHING}`}>{EMAIL_COACHING}</a> and I will
+        check. Please do not send medical records or test results by email.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

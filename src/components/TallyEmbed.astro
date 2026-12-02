@@ -3,27 +3,30 @@
   One Tally form, embedded in the page.
 
   Exists so the three forms cannot drift apart. Before this, /contact embedded its form while
-  /coaching and /for-coaches linked out to tally.so, which was inconsistent and, more importantly,
-  sent people off the domain at the moment they were converting. That is the same flaw as /demo
-  redirecting to YouTube.
+  /coaching and /for-coaches linked out to tally.so, which sent people off the domain at the moment
+  they were converting.
 
-  Uses Tally's loader script, unlike the first version of the contact embed. The reason is the
-  13-question application: a fixed-height frame makes a long form scroll inside its own box, which
-  is miserable. dynamicHeight grows the frame to the form's natural height so the page scrolls
-  normally, and that needs the script.
+  SRC IS SET DIRECTLY, not left to Tally's loader. The loader was tried and did not work here:
+  on the live page the iframe kept no src at all, and calling Tally.loadEmbeds() by hand did not
+  set one either, so the form simply did not render on some loads. Setting src server-side means
+  the form always loads with no JavaScript involved.
 
-  The loader below is Tally's own snippet. Its useful property is the fallback: if the script fails
-  to load, onerror still copies data-tally-src into src, so the form renders at the fixed height
-  rather than not at all.
+  The loader script is still included, but now it has exactly one job: listen for the height
+  messages the embedded form posts, so a long form grows instead of scrolling inside its own box.
+  If the script fails, the frame stays at fallbackHeight and the form still works.
 
   No transparentBackground. It was tried and broke the contact page: Tally keeps its dark label
   text, which on this dark site rendered invisible. Letting Tally paint its own light panel is
-  deliberate. To make the forms dark instead, change it in Tally's Customize panel, not here.
+  deliberate. To make the forms dark, change it in Tally's Customize panel, not here.
+
+  AFTER SUBMIT: set "Redirect on completion" in each form's Tally settings to a page on this site.
+  Without it the frame shows Tally's own thank-you screen, which carries "Made with Tally" and a
+  "Create your own form" button, advertising to the person who just applied. See /thanks.
 */
 interface Props {
   formId: string;
   title: string;
-  /** Height before the script resizes it, and the permanent height if the script fails. */
+  /** Height before the resize script adjusts it, and the permanent height if the script fails. */
   fallbackHeight?: number;
 }
 
@@ -32,6 +35,7 @@ const src = `https://tally.so/embed/${formId}?alignLeft=1&hideTitle=1&dynamicHei
 ---
 
 <iframe
+  src={src}
   data-tally-src={src}
   title={title}
   loading="lazy"
@@ -49,25 +53,10 @@ const src = `https://tally.so/embed/${formId}?alignLeft=1&hideTitle=1&dynamicHei
 
 <script is:inline>
   (function () {
-    var d = document;
     var w = 'https://tally.so/widgets/embed.js';
-    var load = function () {
-      if (typeof Tally !== 'undefined') {
-        Tally.loadEmbeds();
-        return;
-      }
-      d.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function (e) {
-        e.src = e.dataset.tallySrc;
-      });
-    };
-    if (typeof Tally !== 'undefined') {
-      load();
-    } else if (d.querySelector('script[src="' + w + '"]') === null) {
-      var s = d.createElement('script');
-      s.src = w;
-      s.onload = load;
-      s.onerror = load;
-      d.body.appendChild(s);
-    }
+    if (document.querySelector('script[src="' + w + '"]') !== null) return;
+    var s = document.createElement('script');
+    s.src = w;
+    document.body.appendChild(s);
   })();
 </script>
