@@ -15,9 +15,17 @@
   messages the embedded form posts, so a long form grows instead of scrolling inside its own box.
   If the script fails, the frame stays at fallbackHeight and the form still works.
 
-  No transparentBackground. It was tried and broke the contact page: Tally keeps its dark label
-  text, which on this dark site rendered invisible. Letting Tally paint its own light panel is
-  deliberate. To make the forms dark, change it in Tally's Customize panel, not here.
+  No transparentBackground. It was tried early on and broke the contact page: with a transparent
+  frame Tally still painted its own dark label text, invisible against this dark site.
+
+  The forms are now themed to match, in each form's own Customize panel (Theme: Custom), not here:
+    Background       #0F1B33   matches --bg2
+    Text             #EAEDF3   approximates --text, 92% white
+    Button / Accent  #2F7BFF   matches --blue
+    Button text      #FFFFFF
+  The placeholder background on the iframe below matches, so there is no white flash before the
+  form paints. If the site palette changes, these have to change in Tally too; they cannot be
+  driven from CSS because the form is cross-origin.
 
   AFTER SUBMIT: set "Redirect on completion" in each form's Tally settings to a page on this site.
   Without it the frame shows Tally's own thank-you screen, which carries "Made with Tally" and a
@@ -44,7 +52,7 @@ const src = `https://tally.so/embed/${formId}?alignLeft=1&hideTitle=1&dynamicHei
   frameborder="0"
   marginheight="0"
   marginwidth="0"
-  style="border:0; border-radius:12px; background:#fff; display:block;"
+  style="border:0; border-radius:12px; background:#0F1B33; display:block;"
 ></iframe>
 
 <p class="small" style="margin-top:10px;">
